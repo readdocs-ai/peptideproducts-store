@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Container } from "@/components/Container";
+import { brand } from "@/theme/brand";
 import { FormStatus } from "@/components/FormStatus";
 
 const WHATSAPP_NUMBER = SUPPORT_WHATSAPP_NUMBER;
@@ -420,7 +421,7 @@ export default function Wholesale() {
 
                 <div className="mt-6 rounded-xl2 border border-line bg-panel p-4 text-xs leading-6 text-muted">
                   For urgent enquiries, you can also call{" "}
-                  <span className="font-semibold text-ink">07459676630</span>{" "}
+                  <span className="font-semibold text-ink">{brand.phone}</span>{" "}
                   or message us on WhatsApp.
                 </div>
               </div>

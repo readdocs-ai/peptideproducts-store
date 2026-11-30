@@ -1,10 +1,12 @@
+import { SUPPORT_PHONE_NUMBER } from "@/lib/supportWhatsApp";
+
 export const brand = {
   name: "Peptide Products",
   tagline: "Premium UK research peptide supplier",
   description:
     "UK supplier of research peptides and laboratory compounds. Explore antioxidant, regenerative, hydration, and retatrutide-related products with secure checkout and documentation available on selected lines.",
   domain: "peptideproducts.co.uk",
-  phone: "07459 676630",
+  phone: SUPPORT_PHONE_NUMBER,
   wholesale: "Wholesale enquiries welcome",
   supportEmail: "info@peptideproducts.co.uk",
 } as const;

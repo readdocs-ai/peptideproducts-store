@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Container } from "@/components/Container";
+import { brand } from "@/theme/brand";
 import { FormStatus } from "@/components/FormStatus";
 
 export default function Contact() {
@@ -129,7 +130,7 @@ export default function Contact() {
             </form>
 
             <div className="mt-8 text-xs text-muted">
-              Mobile: <span className="font-semibold text-ink">07459676630</span>
+              Mobile: <span className="font-semibold text-ink">{brand.phone}</span>
             </div>
           </div>
         </Container>
