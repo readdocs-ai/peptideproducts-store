@@ -66,7 +66,7 @@ export const products: Product[] = [
     badge: "Flagship",
     subtitle: "Retatrutide 40mg research peptide pen · Alluvi presentation",
     category: "Metabolic",
-    priceGBP: 125,
+    priceGBP: 135,
     stripePriceId: "price_1THGVLEfhppVt6QjRCccB32d",
     pack: "1 pre-filled pen x 40mg total",
     image: "/products/alluvi-retatrutide-40mg-hero.webp",
