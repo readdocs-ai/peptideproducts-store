@@ -45,8 +45,8 @@ const productSpecific: Record<string, Partial<ProductSeoContent>> = {
   },
   "alloya-mt2-10mg-pen": {
     title: "Alloya MT2 10mg Pen UK | Melanotan II Research Pen | Peptide Products",
-    description: "Alloya MT2 10mg pre-filled research pen, also identified as Melanotan II. In stock at £130 for UK laboratory and analytical research supply.",
-    intro: "Alloya MT2 10mg Pen is a pre-filled research presentation containing 10mg of MT2, commonly referred to as Melanotan II. It is listed at £130 and supplied strictly for laboratory, analytical and scientific research use only.",
+    description: "Alloya MT2 10mg pre-filled research pen, also identified as Melanotan II. In stock at £100 for UK laboratory and analytical research supply.",
+    intro: "Alloya MT2 10mg Pen is a pre-filled research presentation containing 10mg of MT2, commonly referred to as Melanotan II. It is listed at £100 and supplied strictly for laboratory, analytical and scientific research use only.",
     documentation: "Review the photographed Alloya packaging, declared 10mg content, current stock status and research-use-only notice before ordering. Product-specific documentation is shown only where it matches the listed product and batch.",
     handling: "Store and handle MT2 research material according to the manufacturer label and appropriate laboratory procedures. Peptide Products does not provide human dosing or administration instructions.",
     comparison: "This listing provides a dedicated Alloya MT2 10mg pre-filled pen format within the metabolic research catalogue for customers comparing current research presentations and pack formats.",
@@ -73,8 +73,8 @@ const productSpecific: Record<string, Partial<ProductSeoContent>> = {
   },
   "alluvi-tirzepatide-40mg-pen": {
     title: "Alluvi Tirzepatide 40mg Research Pen UK | Peptide Products",
-    description: "Alluvi Tirzepatide 40mg research pen in original labelled packaging, £130 with free UK delivery. View product photographs and Janoshik verification links. Research use only.",
-    intro: "Alluvi Tirzepatide 40mg is supplied as one pre-filled research pen in the original labelled Alluvi presentation shown in the product gallery. The listed price is £130 with free UK delivery. Product details, photographic views and laboratory verification links are available on this page for review before ordering.",
+    description: "Alluvi Tirzepatide 40mg research pen in original labelled packaging, £135 with free UK delivery. View product photographs and Janoshik verification links. Research use only.",
+    intro: "Alluvi Tirzepatide 40mg is supplied as one pre-filled research pen in the original labelled Alluvi presentation shown in the product gallery. The listed price is £135 with free UK delivery. Product details, photographic views and laboratory verification links are available on this page for review before ordering.",
     documentation: "Review the four Janoshik verification links for the Alluvi Tirzepatide 40mg sample, including purity, heavy metals, LC-MS and sterility reports. A report refers to the sample submitted; confirm the batch and findings directly with the laboratory.",
     handling: "For laboratory research use only. Not for human or veterinary use. Follow the supplied label and suitable laboratory handling procedures. No dosing or administration guidance is provided.",
     comparison: "This Alluvi Tirzepatide 40mg research pen is a separate format from the Tirzepatide TR10 and TR15 research vials. Compare the packaging, stated content, price and report links for each listing.",

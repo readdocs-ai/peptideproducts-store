@@ -16,6 +16,22 @@ export const metadata: Metadata = {
 export default function ReviewsPage() {
   const reviews = [
   {
+    name: "Veronika",
+    text: "Great experience, fast delivery and competitive price. Informed all the way. Thank you.",
+  },
+  {
+    name: "Manu",
+    text: "Perfect, the team is very kind—I will definitely order again.",
+  },
+  {
+    name: "S. K.",
+    text: "Great service. Received my package in 48 hours of placing the order. Would definitely recommend, and will be ordering again.",
+  },
+  {
+    name: "Andy, UK",
+    text: "Excellent service. Hopefully product is as good.",
+  },
+  {
     name: "John Brannan",
     text: "Great communication, very quick delivery and product was well presented with excellent packaging.",
   },
