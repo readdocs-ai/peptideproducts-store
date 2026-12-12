@@ -1,3 +1,4 @@
+import { orderLineTotalGBP } from "@/lib/catalogue-pricing";
 import type { StoredOrder } from "@/lib/orders";
 
 export function isPaidOrder(order: StoredOrder) {
@@ -65,7 +66,7 @@ export function productPerformance(orders: StoredOrder[]) {
         revenue: 0,
       };
       current.units += item.qty;
-      current.revenue += item.qty * item.priceGBP;
+      current.revenue += orderLineTotalGBP(item);
       products.set(item.id, current);
     }
   }

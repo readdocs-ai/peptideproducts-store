@@ -1,3 +1,4 @@
+import { orderLineTotalGBP } from "@/lib/catalogue-pricing";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
@@ -506,7 +507,7 @@ export default async function AdminOrdersPage({
                             </div>
                             <div className="mt-1 text-sm text-muted">
                               Qty {item.qty} —{" "}
-                              {formatGBP(item.priceGBP * item.qty)}
+                              {formatGBP(orderLineTotalGBP(item))}
                             </div>
                           </div>
                         ))}

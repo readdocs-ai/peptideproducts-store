@@ -28,6 +28,14 @@ export const metadata: Metadata = {
   },
 };
 
+function brandOrder(brand?: string) {
+  if (brand?.startsWith("Alluvi")) return 0;
+  if (brand?.startsWith("Alloya")) return 1;
+  return 2;
+}
+
+const catalogue = [...products].sort((a, b) => brandOrder(a.brandName) - brandOrder(b.brandName));
+
 export default function ShopPage() {
   const merchantReturnPolicy = {
     "@type": "MerchantReturnPolicy",
@@ -118,8 +126,8 @@ export default function ShopPage() {
     "@type": "ItemList",
     name: "Peptide Products research-use-only product catalogue",
     url: "https://www.peptideproducts.co.uk/shop",
-    numberOfItems: products.length,
-    itemListElement: products.map((product, index) => ({
+    numberOfItems: catalogue.length,
+    itemListElement: catalogue.map((product, index) => ({
       "@type": "ListItem",
       position: index + 1,
       item: {
@@ -186,7 +194,7 @@ export default function ShopPage() {
         }}
       />
       <Header />
-      <ShopClient />
+      <ShopClient products={catalogue} />
       <Footer />
     </div>
   );

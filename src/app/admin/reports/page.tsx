@@ -1,3 +1,4 @@
+import { orderLineTotalGBP } from "@/lib/catalogue-pricing";
 import Link from "next/link";
 import { isKvConfigured, listOrders } from "@/lib/orders";
 
@@ -142,7 +143,7 @@ export default async function AdminReportsPage({
     for (const item of order.items) {
       const current = productStats.get(item.id) || { name: item.name, units: 0, revenue: 0 };
       current.units += item.qty;
-      current.revenue += item.priceGBP * item.qty;
+      current.revenue += orderLineTotalGBP(item);
       productStats.set(item.id, current);
     }
   }

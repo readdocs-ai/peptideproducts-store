@@ -1,5 +1,9 @@
 "use client";
 
+import { orderLineTotalGBP, productLineTotalGBP } from "@/lib/catalogue-pricing";
+
+import { isRetaVial } from "@/lib/reta-vials";
+
 import { ORDER_REQUEST_NEXT_STEP, orderRequestWhatsAppHref, supportWhatsAppHref } from "@/lib/supportWhatsApp";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,15 +18,6 @@ import type { StoredOrderItem } from "@/lib/orders";
 const UK_SHIPPING_FEE_GBP = 0;
 const CHECKOUT_DETAILS_KEY = "pp_checkout_details_v2";
 const RESEARCH_DECLARATION_VERSION = "research-use-v1";
-
-const ENQUIRY_ONLY_PRODUCT_IDS = new Set([
-  "reta-research-compound-10mg-vial",
-  "reta-research-compound-20mg-vial",
-  "reta-research-compound-40mg-vial",
-  "retatrutide-research-compound-10mg-vial",
-  "retatrutide-research-compound-20mg-vial",
-  "retatrutide-research-compound-40mg-vial",
-]);
 
 const COUNTRY_OPTIONS = [
   { value: "GB", label: "United Kingdom" },
@@ -89,6 +84,7 @@ export default function Checkout() {
           name: product.name,
           qty: cartItem.qty,
           priceGBP: product.priceGBP,
+          lineTotalGBP: productLineTotalGBP(product, cartItem.qty),
           image: product.image,
           pack: product.pack,
           subtitle: product.subtitle,
@@ -99,7 +95,7 @@ export default function Checkout() {
   }, [cart, productMap]);
 
   const subtotal = useMemo(
-    () => roundGBP(orderItems.reduce((sum, item) => sum + item.priceGBP * item.qty, 0)),
+    () => roundGBP(orderItems.reduce((sum, item) => sum + orderLineTotalGBP(item), 0)),
     [orderItems]
   );
 
@@ -110,7 +106,7 @@ export default function Checkout() {
         return Boolean(
           product?.enquiryOnly ||
             product?.informationOnly ||
-            ENQUIRY_ONLY_PRODUCT_IDS.has(item.id)
+            isRetaVial(item.id)
         );
       }),
     [orderItems, productMap]
@@ -561,7 +557,7 @@ export default function Checkout() {
                         </div>
                         <div className="min-w-0">
                           <div className="text-sm font-extrabold leading-tight text-ink">{item.name}</div>
-                          <div className="mt-1 text-xs text-muted">Qty {item.qty} · {formatGBP(item.priceGBP * item.qty)}</div>
+                          <div className="mt-1 text-xs text-muted">Qty {item.qty} · {formatGBP(orderLineTotalGBP(item))}</div>
                         </div>
                       </div>
                     ))}

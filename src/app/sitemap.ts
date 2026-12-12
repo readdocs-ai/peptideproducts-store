@@ -162,9 +162,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "reta-research-compound-10mg-vial",
     "reta-research-compound-20mg-vial",
     "reta-research-compound-40mg-vial",
-    "retatrutide-research-compound-10mg-vial",
-    "retatrutide-research-compound-20mg-vial",
-    "retatrutide-research-compound-40mg-vial",
   ]);
 
   const productRoutes = products.map((product) => {

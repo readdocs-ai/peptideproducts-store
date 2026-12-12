@@ -1,3 +1,4 @@
+import { orderLineTotalGBP } from "@/lib/catalogue-pricing";
 import { NextResponse } from "next/server";
 import { listOrders } from "@/lib/orders";
 
@@ -58,7 +59,7 @@ export async function GET(request: Request) {
   ];
 
   const rows = genuineSales.map((order) => {
-    const products = order.items.map((item) => `${item.name} | Qty ${item.qty} | Unit £${item.priceGBP.toFixed(2)}`).join(" || ");
+    const products = order.items.map((item) => `${item.name} | Qty ${item.qty} | Unit £${item.priceGBP.toFixed(2)}${item.lineTotalGBP === undefined ? "" : ` | Line £${orderLineTotalGBP(item).toFixed(2)}`}`).join(" || ");
     const quantity = order.items.reduce((sum, item) => sum + item.qty, 0);
     const netRecorded = order.adjustedTotal !== null ? order.adjustedTotal : Math.max(0, order.total - order.refundedAmount);
     return [

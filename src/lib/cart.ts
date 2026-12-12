@@ -1,5 +1,8 @@
 "use client";
 
+import { productLineTotalGBP } from "@/lib/catalogue-pricing";
+import { resolveRetaVialId } from "@/lib/reta-vials";
+
 import { Product } from "@/data/products";
 
 export type CartItem = { productId: string; qty: number };
@@ -18,7 +21,15 @@ export function readCart(): CartItem[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter((x) => x && typeof x.productId === "string" && typeof x.qty === "number");
+    const items = new Map<string, CartItem>();
+    for (const entry of parsed) {
+      if (!entry || typeof entry.productId !== "string" ||
+          !Number.isSafeInteger(entry.qty) || entry.qty < 1) continue;
+      const productId = resolveRetaVialId(entry.productId);
+      const qty = Math.min(99, (items.get(productId)?.qty ?? 0) + entry.qty);
+      items.set(productId, { productId, qty });
+    }
+    return [...items.values()];
   } catch {
     return [];
   }
@@ -56,7 +67,10 @@ export function cartCount(items: CartItem[]) {
 
 export function cartTotalGBP(items: CartItem[], products: Product[]) {
   const map = new Map(products.map((p) => [p.id, p]));
-  return items.reduce((sum, i) => sum + (map.get(i.productId)?.priceGBP ?? 0) * i.qty, 0);
+  return items.reduce((sum, item) => {
+    const product = map.get(item.productId);
+    return sum + (product ? productLineTotalGBP(product, item.qty) : 0);
+  }, 0);
 }
 
 export function formatGBP(n: number) {

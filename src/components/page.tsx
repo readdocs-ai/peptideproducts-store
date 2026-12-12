@@ -1,3 +1,4 @@
+import { orderLineTotalGBP } from "@/lib/catalogue-pricing";
 import Link from "next/link";
 import { getRecentOrders, isKvConfigured, listOrders } from "@/lib/orders";
 import { StatusBadge } from "@/components/admin/StatusBadge";
@@ -413,7 +414,7 @@ export default async function AdminOrdersPage({
                             </div>
                             <div className="mt-1 text-sm text-muted">
                               Qty {item.qty} —{" "}
-                              {formatGBP(item.priceGBP * item.qty)}
+                              {formatGBP(orderLineTotalGBP(item))}
                             </div>
                           </div>
                         ))}

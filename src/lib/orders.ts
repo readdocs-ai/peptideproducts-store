@@ -6,6 +6,7 @@ export type StoredOrderItem = {
   name: string;
   qty: number;
   priceGBP: number;
+  lineTotalGBP?: number;
 };
 
 export type OrderStatus = "pending" | "paid" | "shipped" | "cancelled";

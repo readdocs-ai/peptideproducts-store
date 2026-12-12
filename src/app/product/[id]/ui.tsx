@@ -1,8 +1,11 @@
 "use client";
 
+import { multibuyLabel, productLineTotalGBP } from "@/lib/catalogue-pricing";
+import { isRetaVial } from "@/lib/reta-vials";
+
 import { SUPPORT_WHATSAPP_NUMBER } from "@/lib/supportWhatsApp";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Product } from "@/data/products";
 import { addToCart, formatGBP } from "@/lib/cart";
@@ -134,10 +137,10 @@ export function ProductImageGallery({ product }: { product: Product }) {
 
 export function ProductBuyBox({ product }: { product: Product }) {
   const [qty, setQty] = useState(1);
-  const total = useMemo(() => product.priceGBP * qty, [product.priceGBP, qty]);
+  const total = productLineTotalGBP(product, qty);
   const inStock = product.stockStatus === "in_stock";
   const hasTestReport = Boolean(product.coa);
-  const orderByEnquiry = product.enquiryOnly || product.stockStatus !== "in_stock";
+  const orderByEnquiry = product.enquiryOnly || isRetaVial(product.id) || product.stockStatus !== "in_stock";
   const orderSupportUrl = getProductSupportUrl(product);
   const isFlagshipRetatrutide = product.id === "retatrutide";
 
@@ -262,6 +265,11 @@ export function ProductBuyBox({ product }: { product: Product }) {
             <div className="mt-2 text-4xl font-extrabold tracking-tight text-ink">
               {formatGBP(product.priceGBP)}
             </div>
+            {product.multibuy && inStock ? (
+              <span className="mt-2 inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-800">
+                {multibuyLabel(product.multibuy)}
+              </span>
+            ) : null}
             <div className="mt-1 text-sm font-semibold text-muted">
               {product.pack}
             </div>
@@ -288,7 +296,7 @@ export function ProductBuyBox({ product }: { product: Product }) {
             {product.id === "retatrutide" ? "Retatrutide 40mg" : "Research supply"}
           </div>
           <div className="trust-pill">Tracked UK dispatch</div>
-          <div className="trust-pill">Order requests online</div>
+          <div className="trust-pill">{orderByEnquiry ? "Order by enquiry" : "Order requests online"}</div>
           {hasTestReport ? (
             <div className="premium-badge">Test report available</div>
           ) : null}

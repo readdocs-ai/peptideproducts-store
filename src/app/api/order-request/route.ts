@@ -1,3 +1,5 @@
+import { orderLineTotalGBP, productLineTotalGBP } from "@/lib/catalogue-pricing";
+import { isRetaVial } from "@/lib/reta-vials";
 import { ORDERING_PAUSED, IS_PREVIEW } from "@/lib/maintenance";
 import { NextResponse } from "next/server";
 import { products } from "@/data/products";
@@ -36,15 +38,6 @@ type Body = {
 
 const UK_SHIPPING_FEE_GBP = 0;
 const ALLOWED_COUNTRIES = new Set(["GB"]);
-const ENQUIRY_ONLY_PRODUCT_IDS = new Set([
-  "reta-research-compound-10mg-vial",
-  "reta-research-compound-20mg-vial",
-  "reta-research-compound-40mg-vial",
-  "retatrutide-research-compound-10mg-vial",
-  "retatrutide-research-compound-20mg-vial",
-  "retatrutide-research-compound-40mg-vial",
-]);
-
 function roundGBP(value: number) {
   return Math.round(value * 100) / 100;
 }
@@ -66,7 +59,7 @@ function buildItems(rawItems: IncomingCartItem[]) {
     const product = productMap.get(productId);
 
     if (
-      ENQUIRY_ONLY_PRODUCT_IDS.has(productId) ||
+      isRetaVial(productId) ||
       product?.enquiryOnly ||
       product?.informationOnly
     ) {
@@ -80,11 +73,13 @@ function buildItems(rawItems: IncomingCartItem[]) {
     if ((existing?.qty || 0) + qty > 99) {
       throw new Error("Maximum quantity per product is 99.");
     }
+    const combinedQty = (existing?.qty ?? 0) + qty;
     merged.set(product.id, {
       id: product.id,
       name: product.name,
-      qty: (existing?.qty || 0) + qty,
+      qty: combinedQty,
       priceGBP: product.priceGBP,
+      ...(product.multibuy ? { lineTotalGBP: productLineTotalGBP(product, combinedQty) } : {}),
     });
   }
 
@@ -195,7 +190,7 @@ export async function POST(req: Request) {
     }
 
     const items = buildItems(rawItems);
-    const subtotal = roundGBP(items.reduce((sum, item) => sum + item.priceGBP * item.qty, 0));
+    const subtotal = roundGBP(items.reduce((sum, item) => sum + orderLineTotalGBP(item), 0));
     const shipping = UK_SHIPPING_FEE_GBP;
     const total = roundGBP(subtotal + shipping);
     const shippingRegion = "UK";

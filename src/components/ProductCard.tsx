@@ -1,5 +1,8 @@
 "use client";
 
+import { multibuyLabel } from "@/lib/catalogue-pricing";
+import { isRetaVial } from "@/lib/reta-vials";
+
 import Link from "next/link";
 import Image from "next/image";
 import { Product } from "@/data/products";
@@ -16,7 +19,8 @@ export function ProductCard({
   const inStock = p.stockStatus === "in_stock";
   const enquiryOnly = Boolean(p.enquiryOnly);
   const informationOnly = Boolean(p.informationOnly);
-  const purchaseRestricted = enquiryOnly || informationOnly;
+  const orderByEnquiry = enquiryOnly || isRetaVial(p.id);
+  const purchaseRestricted = orderByEnquiry || informationOnly;
   const hasTestReport = Boolean(p.coa);
   const isFlagship = p.id === "retatrutide";
 
@@ -132,6 +136,11 @@ export function ProductCard({
               Details →
             </Link>
           </div>
+          {p.multibuy && inStock && !purchaseRestricted ? (
+            <span className="mt-2 inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-800">
+              {multibuyLabel(p.multibuy)}
+            </span>
+          ) : null}
 
           <div className="mt-4 grid gap-2 sm:grid-cols-[1fr_auto]">
             <Link
@@ -145,26 +154,33 @@ export function ProductCard({
             >
               {isFlagship ? "View Retatrutide" : "View product"}
             </Link>
-            <button
-              type="button"
-              disabled={!inStock || purchaseRestricted}
-              onClick={() => {
-                if (inStock && !purchaseRestricted) addToCart(p.id, 1);
-              }}
-              aria-label={`Add ${p.name} to cart`}
-              className={
-                "min-h-12 rounded-2xl px-4 py-3 text-sm font-black transition sm:min-w-14 " +
-                (inStock && !purchaseRestricted
-                  ? "border border-slate-200 bg-white text-slate-950 hover:border-slate-400 hover:bg-slate-50"
-                  : enquiryOnly
-                    ? "cursor-not-allowed bg-amber-100 text-amber-800"
+            {orderByEnquiry && !informationOnly ? (
+              <Link
+                href={`/product/${p.id}`}
+                className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-black text-amber-800 hover:bg-amber-100"
+              >
+                Enquire
+              </Link>
+            ) : (
+              <button
+                type="button"
+                disabled={!inStock || informationOnly}
+                onClick={() => {
+                  if (inStock && !informationOnly) addToCart(p.id, 1);
+                }}
+                aria-label={`Add ${p.name} to cart`}
+                className={
+                  "min-h-12 rounded-2xl px-4 py-3 text-sm font-black transition sm:min-w-14 " +
+                  (inStock && !informationOnly
+                    ? "border border-slate-200 bg-white text-slate-950 hover:border-slate-400 hover:bg-slate-50"
                     : informationOnly
-                      ? "cursor-not-allowed bg-slate-100 text-slate-700"
-                      : "cursor-not-allowed bg-red-100 text-red-700")
-              }
-            >
-              {informationOnly ? "Info" : enquiryOnly ? "Enquire" : inStock ? "+ Cart" : "Unavailable"}
-            </button>
+                        ? "cursor-not-allowed bg-slate-100 text-slate-700"
+                        : "cursor-not-allowed bg-red-100 text-red-700")
+                }
+              >
+                {informationOnly ? "Info" : inStock ? "+ Cart" : "Unavailable"}
+              </button>
+            )}
           </div>
         </div>
       </div>

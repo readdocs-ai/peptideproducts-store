@@ -1,5 +1,6 @@
+import { isRetaVial, resolveRetaVialId } from "@/lib/reta-vials";
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { Header } from "@/components/Header";
@@ -48,7 +49,7 @@ function getFormatLabel(pack: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const resolvedId = legacyProductRedirects[id] || id;
+  const resolvedId = legacyProductRedirects[id] || resolveRetaVialId(id);
   const p = getProduct(resolvedId);
 
   if (!p) {
@@ -91,6 +92,9 @@ export default async function ProductPage({ params }: Props) {
   const legacyTarget = legacyProductRedirects[id];
   if (legacyTarget) redirect(`/product/${legacyTarget}`);
 
+  const vialId = resolveRetaVialId(id);
+  if (vialId !== id) permanentRedirect(`/product/${vialId}`);
+
   const p = getProduct(id);
   if (!p) return notFound();
 
@@ -102,11 +106,11 @@ export default async function ProductPage({ params }: Props) {
   const categoryPage = seo.categoryPage ?? getCategoryPage(p.category);
 
 
-  const isRetaVial = p.id.startsWith("reta-research-compound-");
+  const isVial = isRetaVial(p.id);
   const relatedProducts = products
     .filter((item) => {
       if (item.id === p.id) return false;
-      if (isRetaVial) return item.id.startsWith("reta-research-compound-");
+      if (isVial) return isRetaVial(item.id);
       return item.category === p.category;
     })
     .slice(0, 3);
@@ -711,7 +715,7 @@ const shippingDetails = [
                 <div>
                   <div className="soft-label">Related products</div>
                   <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-ink">
-                    {isRetaVial ? "Related Reta vial products" : "Explore more from this category"}
+                    {isVial ? "Related Reta vial products" : "Explore more from this category"}
                   </h2>
                 </div>
 

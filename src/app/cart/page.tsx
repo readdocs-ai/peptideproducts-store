@@ -1,5 +1,9 @@
 "use client";
 
+import { multibuyLabel, productLineTotalGBP } from "@/lib/catalogue-pricing";
+
+import { isRetaVial } from "@/lib/reta-vials";
+
 import { SUPPORT_WHATSAPP_NUMBER } from "@/lib/supportWhatsApp";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -12,15 +16,6 @@ import { CartItem, cartTotalGBP, clearCart, formatGBP, readCart, setQty } from "
 
 const UK_SHIPPING_FEE_GBP = 0;
 const WHATSAPP_NUMBER = SUPPORT_WHATSAPP_NUMBER;
-
-const ENQUIRY_ONLY_PRODUCT_IDS = new Set([
-  "reta-research-compound-10mg-vial",
-  "reta-research-compound-20mg-vial",
-  "reta-research-compound-40mg-vial",
-  "retatrutide-research-compound-10mg-vial",
-  "retatrutide-research-compound-20mg-vial",
-  "retatrutide-research-compound-40mg-vial",
-]);
 
 const COUNTRY_OPTIONS = [
   { value: "GB", label: "United Kingdom" },
@@ -92,7 +87,7 @@ export default function CartPage() {
   const total = roundGBP(subtotal + shipping);
   const hasEnquiryOnlyItems = rows.some(({ product }) =>
     product
-      ? Boolean(product.enquiryOnly || product.informationOnly || ENQUIRY_ONLY_PRODUCT_IDS.has(product.id))
+      ? Boolean(product.enquiryOnly || product.informationOnly || isRetaVial(product.id))
       : true
   );
   const checkoutHelpHref = getWhatsAppHref(country, total);
@@ -231,7 +226,7 @@ export default function CartPage() {
                                     Line total
                                   </div>
                                   <div className="mt-1 text-xl font-extrabold text-ink">
-                                    {p.informationOnly ? "Information only" : p.enquiryOnly ? "Enquiry only" : formatGBP(p.priceGBP * item.qty)}
+                                    {p.informationOnly ? "Information only" : p.enquiryOnly ? "Enquiry only" : formatGBP(productLineTotalGBP(p, item.qty))}
                                   </div>
                                 </div>
                               </div>
@@ -239,6 +234,7 @@ export default function CartPage() {
                               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                                 <div className="flex flex-wrap gap-2 text-xs font-semibold text-muted">
                                   <span className="trust-pill">{p.informationOnly ? "Not available to order" : p.enquiryOnly ? "Availability by enquiry" : `Unit price: ${formatGBP(p.priceGBP)}`}</span>
+                                  {p.multibuy ? <span className="trust-pill">{multibuyLabel(p.multibuy)}</span> : null}
                                   {p.coa ? <span className="premium-badge">Test report available</span> : null}
                                 </div>
 

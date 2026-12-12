@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Container } from "@/components/Container";
-import { products } from "@/data/products";
+import type { Product } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
 
 const categoryLinks = [
@@ -12,7 +12,7 @@ const categoryLinks = [
   { title: "Nootropic", href: "/nootropic-peptides" },
 ] as const;
 
-export function ShopClient() {
+export function ShopClient({ products }: { products: Product[] }) {
   return (
     <main>
       <section className="relative overflow-hidden border-b border-slate-200 bg-[#0b1220] py-9 text-white sm:py-12 md:py-16">

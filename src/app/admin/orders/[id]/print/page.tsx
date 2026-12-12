@@ -1,3 +1,4 @@
+import { orderLineTotalGBP } from "@/lib/catalogue-pricing";
 import Link from "next/link";
 import { getOrder } from "@/lib/orders";
 
@@ -38,7 +39,7 @@ export default async function PrintableOrderPage({ params }: { params: Promise<{
         <h2 className="font-extrabold">Items</h2>
         <table className="mt-3 w-full border-collapse text-sm">
           <thead><tr className="border-b border-ink text-left"><th className="py-2">Product</th><th className="py-2 text-right">Qty</th><th className="py-2 text-right">Value</th></tr></thead>
-          <tbody>{order.items.map((item) => <tr key={item.id} className="border-b border-line"><td className="py-3">{item.name}</td><td className="py-3 text-right">{item.qty}</td><td className="py-3 text-right">{gbp(item.priceGBP * item.qty)}</td></tr>)}</tbody>
+          <tbody>{order.items.map((item) => <tr key={item.id} className="border-b border-line"><td className="py-3">{item.name}</td><td className="py-3 text-right">{item.qty}</td><td className="py-3 text-right">{gbp(orderLineTotalGBP(item))}</td></tr>)}</tbody>
         </table>
       </section>
 

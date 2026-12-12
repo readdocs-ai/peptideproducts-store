@@ -1,3 +1,4 @@
+import { orderLineTotalGBP } from "@/lib/catalogue-pricing";
 import type { PaymentMethod } from "@/lib/orders";
 import { ORDER_REQUEST_NEXT_STEP, orderRequestWhatsAppHref, SUPPORT_WHATSAPP_NUMBER } from "@/lib/supportWhatsApp";
 import { Resend } from "resend";
@@ -45,6 +46,7 @@ type EmailOrderItem = {
   name: string;
   qty: number;
   priceGBP: number;
+  lineTotalGBP?: number;
 };
 
 type EmailShippingAddress = {
@@ -145,7 +147,7 @@ function renderItems(items: EmailOrderItem[]) {
       (item) =>
         `<li style="margin-bottom:6px;">${escapeHtml(item.name)} x ${
           item.qty
-        } - ${formatGBP(item.priceGBP * item.qty)}</li>`,
+        } - ${formatGBP(orderLineTotalGBP(item))}</li>`,
     )
     .join("");
 }
@@ -180,7 +182,7 @@ function renderItemsText(items: EmailOrderItem[]) {
   return items
     .map(
       (item) =>
-        `- ${item.name} x ${item.qty} - ${formatGBP(item.priceGBP * item.qty)}`,
+        `- ${item.name} x ${item.qty} - ${formatGBP(orderLineTotalGBP(item))}`,
     )
     .join("\n");
 }
