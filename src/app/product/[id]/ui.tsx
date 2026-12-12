@@ -265,9 +265,9 @@ export function ProductBuyBox({ product }: { product: Product }) {
             <div className="mt-2 text-4xl font-extrabold tracking-tight text-ink">
               {formatGBP(product.priceGBP)}
             </div>
-            {product.multibuy && inStock ? (
+            {product.multibuy ? (
               <span className="mt-2 inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-800">
-                {multibuyLabel(product.multibuy)}
+                {multibuyLabel(product.multibuy)}{!inStock ? " when back in stock" : ""}
               </span>
             ) : null}
             <div className="mt-1 text-sm font-semibold text-muted">

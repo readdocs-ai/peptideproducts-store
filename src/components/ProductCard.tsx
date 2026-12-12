@@ -136,9 +136,9 @@ export function ProductCard({
               Details →
             </Link>
           </div>
-          {p.multibuy && inStock && !purchaseRestricted ? (
+          {p.multibuy && !purchaseRestricted ? (
             <span className="mt-2 inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-800">
-              {multibuyLabel(p.multibuy)}
+              {multibuyLabel(p.multibuy)}{!inStock ? " when back in stock" : ""}
             </span>
           ) : null}
 
